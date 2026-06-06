@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mastaar — Enterprise E-Commerce SaaS Infrastructure for Algeria</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Deploy high-performance, isolated multi-tenant e-commerce stores in Algeria in seconds. Built on AWS RDS & S3, integrated with 69 Wilayas shipping, Yalidine/Ecotrack APIs, and Chargily payments.">
+  <meta name="keywords" content="e-commerce saas, algeria e-commerce, multi-tenancy, database isolation, 69 wilayas shipping, yalidine integration, ecotrack api, chargily payment, mastaar">
+  
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Styling: Tailwind CSS & Iconify -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            slate: {
+              950: '#020617',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            indigo: {
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+          },
+        },
+      },
+    }
+  </script>
+  
+  <style>
+    /* Custom High-Fidelity Glow & Grid Effects */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    
+    /* Technical Grid Overlay */
+    .bg-grid-glow {
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+    }
+    
+    /* Radial Ambient Light Blobs */
+    .radial-glow-top {
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+    }
+    .radial-glow-center {
+      background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.07) 0%, transparent 60%);
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    
+    /* Micro-animations */
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(0.98); }
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 3s ease-in-out infinite;
+    }
+    
+    @keyframes glow-subtle {
+      0%, 100% { border-color: rgba(99, 102, 241, 0.2); box-shadow: 0 0 15px -3px rgba(99, 102, 241, 0.1); }
+      50% { border-color: rgba(99, 102, 241, 0.4); box-shadow: 0 0 25px 0px rgba(99, 102, 241, 0.2); }
+    }
+    .animate-glow-border {
+      animation: glow-subtle 4s ease-in-out infinite;
+    }
+
+    /* Glassmorphism utility */
+    .glass-panel {
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      background-color: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen bg-grid-glow font-sans">
+
+  <!-- Ambient Backdrop Lights -->
+  <div class="absolute top-0 left-0 right-0 h-[800px] radial-glow-top pointer-events-none z-0"></div>
+  <div class="absolute top-[1200px] left-0 right-0 h-[800px] radial-glow-center pointer-events-none z-0"></div>
+  
+  <!-- ==================== HEADER ==================== -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <span class="iconify text-white text-xl" data-icon="solar:bolt-circle-bold-duotone"></span>
+        </div>
+        <span class="text-xl font-bold tracking-wider text-white">MASTAAR</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#simulator" class="hover:text-white transition-colors">Live Dashboard</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQs</a>
+      </nav>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden md:flex items-center gap-4">
+        <!-- Pulse Badge -->
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-indigo-500/30 text-xs font-semibold text-indigo-400">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
+          Beta Access Only
+        </span>
+        <a href="#" onclick="focusHeroInput(event)" class="text-sm font-bold text-slate-300 hover:text-white transition-colors px-4 py-2">
+          Sign In
+        </a>
+        <a href="#" onclick="focusHeroInput(event)" class="text-sm font-bold text-white bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 px-5 py-2.5 rounded-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-indigo-500/20">
+          Create Store
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="md:hidden text-slate-400 hover:text-white p-2">
+        <span class="iconify text-2xl" data-icon="solar:menu-hamburger-bold"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800/80 bg-slate-950/95 backdrop-blur-xl px-6 py-6 space-y-4">
+      <a href="#architecture" class="block text-slate-400 hover:text-white transition-colors text-base font-semibold py-2">Architecture</a>
+      <a href="#features" class="block text-slate-400 hover:text-white transition-colors text-base font-semibold py-2">Features</a>
+      <a href="#simulator" class="block text-slate-400 hover:text-white transition-colors text-base font-semibold py-2">Live Dashboard</a>
+      <a href="#pricing" class="block text-slate-400 hover:text-white transition-colors text-base font-semibold py-2">Pricing</a>
+      <a href="#faq" class="block text-slate-400 hover:text-white transition-colors text-base font-semibold py-2">FAQs</a>
+      
+      <div class="pt-4 border-t border-slate-800/80 flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-xs font-semibold text-indigo-400 bg-indigo-950/30 border border-indigo-500/20 px-3 py-2 rounded-lg justify-center">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+          Beta Access Only
+        </div>
+        <a href="#" onclick="focusHeroInput(event)" class="w-full text-center text-sm font-bold text-slate-300 border border-slate-800 rounded-xl py-3 hover:bg-slate-900 transition-colors">
+          Sign In
+        </a>
+        <a href="#" onclick="focusHeroInput(event)" class="w-full text-center text-sm font-bold text-white bg-gradient-to-r from-indigo-500 to-blue-600 rounded-xl py-3 shadow-lg shadow-indigo-500/10">
+          Create Store
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative pt-32 lg:pt-44 pb-20 overflow-hidden text-center lg:text-left">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Text Content -->
+        <div class="lg:col-span-7 space-y-8">
+          
+          <!-- AWS Activate Judge Highlight Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-indigo-500/20 text-xs font-bold text-indigo-300 mx-auto lg:mx-0">
+            <span class="iconify text-indigo-400 text-sm" data-icon="solar:shop-bold-duotone"></span>
+            The Most Integrated E-Commerce Platform in Algeria
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
+            Create Your E-Commerce Store
+            <span class="bg-gradient-to-r from-indigo-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">in 60 Seconds</span>
+            & Start Selling Instantly
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Start your professional online store now with seamless integration for 69 Wilayas shipping rates, automatic order synchronization with Yalidine & Ecotrack, and full support for local digital payments.
+          </p>
+
+          <!-- Input CTA Form -->
+          <div class="max-w-lg mx-auto lg:mx-0">
+            <form id="hero-signup-form" class="flex flex-col sm:flex-row items-stretch gap-3 p-2 bg-slate-900/90 border border-slate-800 rounded-2xl shadow-xl shadow-slate-950/50 backdrop-blur-md">
+              <div class="flex-1 flex items-center gap-2 px-3 min-w-0">
+                <span class="iconify text-slate-500 shrink-0" data-icon="solar:shop-2-bold-duotone"></span>
+                <input 
+                  type="text" 
+                  name="store_name" 
+                  id="hero_store_name"
+                  placeholder="yourstore" 
+                  class="w-full bg-transparent border-none outline-none text-white text-base placeholder:text-slate-600 focus:ring-0"
+                  required
+                  pattern="[a-z0-9\-]+"
+                  autocomplete="off"
+                >
+                <span class="text-slate-600 font-bold select-none pr-1">.mastaar.com</span>
+              </div>
+              <button 
+                type="submit" 
+                class="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-bold px-6 py-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/20 active:scale-95 whitespace-nowrap text-sm"
+              >
+                Launch Beta Store
+              </button>
+            </form>
+            <p class="text-xs text-slate-500 mt-3 text-center sm:text-left sm:pl-3">
+              * Dedicated database-per-tenant isolation is automatically prepared upon email verification.
+            </p>
+          </div>
+
+          <!-- Social Proof metrics -->
+          <div class="pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
+            <div class="flex -space-x-3 shrink-0">
+              <img class="w-10 h-10 rounded-full border-2 border-slate-950 object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="Merchant">
+              <img class="w-10 h-10 rounded-full border-2 border-slate-950 object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80" alt="Merchant">
+              <img class="w-10 h-10 rounded-full border-2 border-slate-950 object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80" alt="Merchant">
+              <div class="w-10 h-10 rounded-full border-2 border-slate-950 bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-sm">
+                +512
+              </div>
+            </div>
+            <p class="text-sm font-medium text-slate-400 text-center sm:text-left">
+              Join <span class="text-white font-bold">+512 active stores</span> successfully scaling sales across 69 Algerian Wilayas.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Technical Flow Preview Illustration -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative w-full max-w-md mx-auto aspect-square rounded-3xl bg-slate-900/40 border border-slate-800 p-8 shadow-2xl flex flex-col justify-between overflow-hidden">
+            <!-- Glow dot -->
+            <div class="absolute -right-20 -top-20 w-44 h-44 rounded-full bg-indigo-500/10 blur-2xl"></div>
+            
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <span class="text-xs font-mono text-slate-500">provisioning_pipeline.log</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+            </div>
+
+            <!-- Pipeline Log Lines -->
+            <div class="flex-1 py-6 space-y-4 font-mono text-xs text-indigo-300 text-left">
+              <div class="flex items-start gap-2">
+                <span class="text-slate-600">&gt;</span>
+                <span class="text-slate-400">Request: <span class="text-white font-bold">tenant.mastaar.com</span></span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-slate-600">&gt;</span>
+                <span class="text-emerald-400">Lookup: Subdomain match verified (isolated_db_312)</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-slate-600">&gt;</span>
+                <span class="text-indigo-400">Connecting schema: tenant_store_algiers [AWS RDS]</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-slate-600">&gt;</span>
+                <span class="text-slate-400">Fetching static assets: CloudFront EDGE -&gt; S3</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-slate-600">&gt;</span>
+                <span class="text-indigo-400">Checking Yalidine Integration... <span class="text-emerald-400 font-bold">ACTIVE (200 OK)</span></span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-slate-600">&gt;</span>
+                <span class="text-slate-400">Syncing 69 Wilayas dynamic rates... <span class="text-slate-500">100% loaded</span></span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-4 flex items-center justify-between">
+              <div class="flex gap-2">
+                <span class="w-3.5 h-3.5 rounded bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-[10px] text-indigo-400">L</span>
+                <span class="w-3.5 h-3.5 rounded bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-[10px] text-indigo-400">T</span>
+                <span class="w-3.5 h-3.5 rounded bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-[10px] text-indigo-400">S</span>
+              </div>
+              <span class="text-[10px] font-mono text-slate-500">LATENCY: 142ms</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TECHNICAL ARCHITECTURE GRID ==================== -->
+  <section id="architecture" class="py-24 border-y border-slate-900 bg-slate-950/40 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-20">
+        <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+          AWS Judge Review Framework
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Cloud Infrastructure engineered for security, scale & performance
+        </h2>
+        <p class="text-slate-400 mt-4 text-base">
+          Mastaar bypasses traditional shared-database bottlenecks by auto-provisioning dedicated schema-based environments on isolated RDS configurations, backed by robust object storage.
+        </p>
+      </div>
+
+      <!-- Architecture Flow Diagram (Dynamic SVG nodes) -->
+      <div class="glass-panel rounded-3xl p-8 lg:p-12 mb-16 relative overflow-hidden">
+        <div class="absolute -right-40 -bottom-40 w-96 h-96 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none"></div>
+        
+        <h3 class="text-lg font-bold text-white mb-8 flex items-center justify-start gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+          Tenant Provisioning & Request Resolution Loop
+        </h3>
+
+        <!-- Flowchart Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 items-center text-center font-mono text-xs relative">
+          
+          <!-- Node 1 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-indigo-500/40 transition-colors shadow-lg">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto mb-3">
+              <span class="iconify text-xl" data-icon="solar:smartphone-bold-duotone"></span>
+            </div>
+            <div class="font-bold text-white mb-1">Client Request</div>
+            <div class="text-[10px] text-slate-500">buyerbrand.com</div>
+          </div>
+
+          <!-- Connector 1 -->
+          <div class="hidden md:flex justify-center text-indigo-500/50">
+            <span class="iconify text-2xl animate-pulse" data-icon="solar:double-alt-arrow-right-bold"></span>
+          </div>
+
+          <!-- Node 2 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-indigo-500/40 transition-colors shadow-lg">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto mb-3">
+              <span class="iconify text-xl" data-icon="solar:globus-bold-duotone"></span>
+            </div>
+            <div class="font-bold text-white mb-1">Mastaar Router</div>
+            <div class="text-[10px] text-slate-500">Subdomain Switcher</div>
+          </div>
+
+          <!-- Connector 2 -->
+          <div class="hidden md:flex justify-center text-indigo-500/50">
+            <span class="iconify text-2xl animate-pulse" data-icon="solar:double-alt-arrow-right-bold"></span>
+          </div>
+
+          <!-- Node 3 -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-indigo-500/40 transition-colors shadow-lg">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto mb-3">
+              <span class="iconify text-xl" data-icon="solar:database-bold-duotone"></span>
+            </div>
+            <div class="font-bold text-white mb-1">AWS RDS DB</div>
+            <div class="text-[10px] text-slate-500">Dedicated Schema</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Core Technical Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+        
+        <!-- Pillar 1 -->
+        <div class="bg-slate-900/50 border border-slate-800 hover:border-indigo-500/30 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6">
+            <span class="iconify text-2xl" data-icon="solar:shield-up-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">Isolated Tenancy</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Stancl Tenancy ensures that every merchant's data is fully isolated. No shared rows or database leaks. Absolute performance boundaries.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="bg-slate-900/50 border border-slate-800 hover:border-indigo-500/30 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6">
+            <span class="iconify text-2xl" data-icon="solar:cloud-storage-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">AWS S3 Assets Hosting</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            All media uploads, catalog pictures, and product invoices are hosted directly on AWS S3, caching assets globally using CloudFront.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="bg-slate-900/50 border border-slate-800 hover:border-indigo-500/30 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6">
+            <span class="iconify text-2xl" data-icon="solar:database-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">AWS RDS Scalability</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Production-grade database queries are directed to AWS RDS instance classes, allowing read replicas to handle massive regional spikes.
+          </p>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="bg-slate-900/50 border border-slate-800 hover:border-indigo-500/30 rounded-2xl p-6 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6">
+            <span class="iconify text-2xl" data-icon="solar:code-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">Laravel 13 Core</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Built using the cutting-edge Laravel 13 framework, using optimized server-side rendering, queue listeners, and strict rate-limiting middlewares.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== NATIVE A/B TESTING ARCHITECTURE ==================== -->
+  <section id="ab-testing" class="py-24 bg-slate-950/20 border-b border-slate-900 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-20">
+        <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+          Theoretical Document: Native A/B Testing
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Native A/B Testing Engine for High-Converting Checkout Optimization
+        </h2>
+        <p class="text-slate-400 mt-4 text-base">
+          Mastaar features a fully integrated, server-side A/B Split Testing engine. Merchants can test variants of product pages, pricing models, and design elements to make data-driven conversion optimization decisions.
+        </p>
+      </div>
+
+      <!-- Core Pillars Grid (5 Engineering Pillars) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        
+        <!-- Pillar A -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-indigo-500/20 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5">
+            <span class="iconify text-xl" data-icon="solar:users-group-two-rounded-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">1. Deterministic Hybrid Splitting</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Traffic is split 50/50 without relying on easily blocked cookies or heavy database lookups. Instead, it generates a hybrid visitor fingerprint combining IP addresses and browser User-Agent properties, hashed via a CRC32 checksum, to ensure visitors always see the same variant even behind CGNAT networks common in Algeria.
+          </p>
+        </div>
+
+        <!-- Pillar B -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-indigo-500/20 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5">
+            <span class="iconify text-xl" data-icon="solar:database-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">2. Asynchronous Performance Isolation</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Page speed is a priority. View & unique visitor calculations are isolated from the main request-response lifecycle and deferred to asynchronous background jobs (Queues) powered by a Redis caching layer to check visitor uniqueness within a 24-hour window.
+          </p>
+        </div>
+
+        <!-- Pillar C -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-indigo-500/20 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5">
+            <span class="iconify text-xl" data-icon="solar:eye-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">3. No-Redirect UX Architecture</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Avoids traditional URL redirects that cause page flickering or increase bounce rates. The layout variant is determined and injected directly from the server-side, preserving the state in SessionStorage and silently passing the payload during checkout.
+          </p>
+        </div>
+
+        <!-- Pillar D -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-indigo-500/20 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5">
+            <span class="iconify text-xl" data-icon="solar:shield-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">4. Statistical Guardrails</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Prevents misleading results from small samples or search engines. A software firewall filters out search engine crawlers. A built-in lock prevents merchants from declaring a winning variant until statistical significance thresholds are met (e.g., min 500 unique visitors + 15 completed orders per variant).
+          </p>
+        </div>
+
+        <!-- Pillar E -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 hover:border-indigo-500/20 transition-all duration-300">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5">
+            <span class="iconify text-xl" data-icon="solar:bolt-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">5. Lifecycle Optimization (Zero Overhead)</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Consumes resources only during active tests. Once a winner is declared, variant data is merged into the main product table, the experiment is terminated, and cache keys are purged, bypassing the middleware completely for future requests.
+          </p>
+        </div>
+
+        <!-- Business Goals -->
+        <div class="bg-slate-900/40 border border-indigo-500/20 rounded-2xl p-6 hover:border-indigo-500/30 transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute -right-20 -top-20 w-40 h-40 rounded-full bg-indigo-500/5 blur-2xl group-hover:bg-indigo-500/10 transition-all"></div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5">
+            <span class="iconify text-xl" data-icon="solar:graph-up-bold-duotone"></span>
+          </div>
+          <h4 class="text-base font-bold text-white mb-2">Business & Operational Goals</h4>
+          <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+            <li><strong>Conversion Optimization (CRO):</strong> Boost order conversion rates scientifically.</li>
+            <li><strong>Competitive Edge:</strong> Eliminates bloated third-party split testing scripts.</li>
+            <li><strong>Technical Reliability:</strong> Engineered to withstand massive viral traffic spikes.</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== MASTAAR SHIELD (FRAUD PREVENTION) ==================== -->
+  <section id="fraud-shield" class="py-24 bg-slate-950/40 border-b border-slate-900 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-20">
+        <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+          SaaS Security: Mastaar Shield
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-sans">
+          Mastaar Shield — Enterprise-Grade Anti-Fraud & Fake Order Protection
+        </h2>
+        <p class="text-slate-400 mt-4 text-base font-sans">
+          Cash on Delivery (COD) models are highly vulnerable to fake order floods, competitor spam, and automated bots. Mastaar Shield is our proprietary, multi-layered defense middleware that filters out malicious checkout traffic instantly.
+        </p>
+      </div>
+
+      <!-- Interactive Shield Visualizer -->
+      <div class="glass-panel rounded-3xl p-8 lg:p-12 mb-16 relative overflow-hidden">
+        <div class="absolute -left-40 -bottom-40 w-96 h-96 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none"></div>
+        
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Left side: visual pipeline flowchart -->
+          <div class="lg:col-span-5 bg-slate-950/80 border border-slate-800 rounded-2xl p-6 font-mono text-xs text-left relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-900 pb-3 mb-4">
+              <span class="text-slate-500">mastaar_shield_logs.sh</span>
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 text-[10px] text-rose-400">
+                ACTIVE PROTECTION
+              </span>
+            </div>
+            <div class="space-y-3">
+              <div class="text-slate-500">// Incoming order evaluation</div>
+              <div class="flex justify-between"><span>Check Honeypot...</span><span class="text-emerald-400">CLEAN (0)</span></div>
+              <div class="flex justify-between"><span>Check Form Time...</span><span class="text-emerald-400">PASSED (4.8s)</span></div>
+              <div class="flex justify-between"><span>Check IP Origin...</span><span class="text-indigo-400">DZ RANGE (197.200.x.x)</span></div>
+              <div class="flex justify-between"><span>Check Cross-Abuse...</span><span class="text-emerald-400">0 STRIKES</span></div>
+              <div class="border-t border-slate-900 my-2 pt-2 text-slate-500">// Fraud Block Simulation</div>
+              <div class="flex justify-between"><span>Request Time...</span><span class="text-rose-400">BLOCKED (Speed &lt; 1s)</span></div>
+              <div class="flex justify-between"><span>Device Hash...</span><span class="text-rose-400">BANNED (Globally Blacklisted)</span></div>
+              <div class="flex justify-between"><span>Action Result...</span><span class="text-rose-500 font-bold">403 FORBIDDEN</span></div>
+            </div>
+          </div>
+
+          <!-- Right side: technical pillars details -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              Multi-Layered Checkout Protection Middleware
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed font-sans">
+              Mastaar Shield operates entirely at the routing and service layer. By evaluating device fingerprints, telemetry patterns, and network histories asynchronously, it keeps your checkout conversion rates clean and protects local merchants from delivery losses.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="flex gap-2.5">
+                <span class="iconify text-indigo-400 text-xl shrink-0 mt-0.5" data-icon="solar:lock-keyhole-bold-duotone"></span>
+                <div>
+                  <h4 class="text-xs font-bold text-white mb-1">Honeypot & Speed Traps</h4>
+                  <p class="text-[10px] text-slate-400 leading-relaxed">Hidden honeypot inputs and encrypted timestamp tokens catch bots instantly. Submissions in under 1 second trigger auto-bans.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5">
+                <span class="iconify text-indigo-400 text-xl shrink-0 mt-0.5" data-icon="solar:shield-network-bold-duotone"></span>
+                <div>
+                  <h4 class="text-xs font-bold text-white mb-1">Triple Lockdown Trigger</h4>
+                  <p class="text-[10px] text-slate-400 leading-relaxed">Cross-tenant abuse tracking. If a device fingerprint, IP, or phone hits 3+ stores in 24 hours, it triggers a network-wide global ban.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5">
+                <span class="iconify text-indigo-400 text-xl shrink-0 mt-0.5" data-icon="solar:shield-warning-bold-duotone"></span>
+                <div>
+                  <h4 class="text-xs font-bold text-white mb-1">Poisoning Protection</h4>
+                  <p class="text-[10px] text-slate-400 leading-relaxed">Honeypot automatic bans only blacklist device hashes and IPs, never phone numbers, preventing attackers from blacklisting real customers.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5">
+                <span class="iconify text-indigo-400 text-xl shrink-0 mt-0.5" data-icon="solar:graph-bold-duotone"></span>
+                <div>
+                  <h4 class="text-xs font-bold text-white mb-1">Algorithmic Risk Scoring</h4>
+                  <p class="text-[10px] text-slate-400 leading-relaxed font-sans">Scans for suspicious phone patterns (repeated/sequential digits), flags foreign IPs or VPNs outside DZ (41.x, 105.x, 154.x, 197.x).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CORE SAAS FEATURES ==================== -->
+  <section id="features" class="py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-20">
+        <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+          Built for Local E-Commerce
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Tailored features for Algeria's largest merchants
+        </h2>
+        <p class="text-slate-400 mt-4 text-base">
+          Go beyond basic online stores. Mastaar is fully mapped to Algeria's regional logistics networks and digital payment infrastructures.
+        </p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+        
+        <!-- Feature 1 -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 hover:border-indigo-500/20 hover:bg-slate-900/60 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 group-hover:bg-indigo-600 text-indigo-400 group-hover:text-white flex items-center justify-center mb-6 transition-all duration-300">
+            <span class="iconify text-2xl" data-icon="solar:map-arrow-up-bold-duotone"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">69 Wilayas Matrix</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+             Algeria's latest administrative layout (including 2025 official numbering and Saharan wilayas) is fully mapped to calculate desk and home shipping fees automatically.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 hover:border-indigo-500/20 hover:bg-slate-900/60 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 group-hover:bg-indigo-600 text-indigo-400 group-hover:text-white flex items-center justify-center mb-6 transition-all duration-300">
+            <span class="iconify text-2xl" data-icon="solar:refresh-square-bold-duotone"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Carrier API Automation</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            One-click orders sync with Yalidine, Ecotrack, ZR Express, Guepex, and Maystro. Generates tracking numbers, labels, and updates order states.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 hover:border-indigo-500/20 hover:bg-slate-900/60 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 group-hover:bg-indigo-600 text-indigo-400 group-hover:text-white flex items-center justify-center mb-6 transition-all duration-300">
+            <span class="iconify text-2xl" data-icon="solar:card-send-bold-duotone"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Chargily E-Payment</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Fully integrated gateway support for CIB and Edahabia cards, permitting card payments on merchant checkouts with automated accounting.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 hover:border-indigo-500/20 hover:bg-slate-900/60 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 group-hover:bg-indigo-600 text-indigo-400 group-hover:text-white flex items-center justify-center mb-6 transition-all duration-300">
+            <span class="iconify text-2xl" data-icon="solar:square-academic-cap-bold-duotone"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Digital Academy Shield</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Host and sell video courses securely. Advanced DRM encryption restricts unauthorized video downloads, preventing account sharing and content leaks.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 hover:border-indigo-500/20 hover:bg-slate-900/60 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 group-hover:bg-indigo-600 text-indigo-400 group-hover:text-white flex items-center justify-center mb-6 transition-all duration-300">
+            <span class="iconify text-2xl" data-icon="solar:link-round-bold-duotone"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Custom Domains Mapping</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Connect standard local `.dz` or global `.com` domains. Mastaar automatically provisions HTTPS Let's Encrypt SSL protocols dynamically.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-8 hover:border-indigo-500/20 hover:bg-slate-900/60 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 group-hover:bg-indigo-600 text-indigo-400 group-hover:text-white flex items-center justify-center mb-6 transition-all duration-300">
+            <span class="iconify text-2xl" data-icon="solar:tuning-square-bold-duotone"></span>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Merchant Role Hierarchy</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Empower staff members with dedicated guards. Manage separate roles for managers, accountants, and order confirmers (Confirmer role).
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE LIVE DASHBOARD SIMULATOR ==================== -->
+  <section id="simulator" class="py-24 bg-slate-950/30 border-t border-slate-900 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 flex flex-col items-center">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+          Live Interactive Demo
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Explore the Merchant Dashboard
+        </h2>
+        <p class="text-slate-400 mt-4 text-base">
+          Interact with this pixel-perfect simulation of our tenant dashboard. Trigger mock orders, switch shipping rates across 69 Wilayas, and toggle logistics synchronization.
+        </p>
+      </div>
+
+      <!-- Simulator Frame -->
+      <div class="glass-panel rounded-3xl overflow-hidden shadow-2xl border border-slate-800/80 max-w-5xl w-full mx-auto">
+        
+        <!-- Window Browser Bar -->
+        <div class="bg-slate-900/80 px-6 py-4 border-b border-slate-800/85 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+            <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+          </div>
+          <div class="bg-slate-950 px-4 py-1.5 rounded-lg border border-slate-800/50 text-xs font-mono text-slate-400 flex items-center gap-2">
+            <span class="iconify text-emerald-500 text-sm" data-icon="solar:lock-keyhole-bold"></span>
+            <span id="simulator-url">merchant.mastaar.com</span>/dashboard
+          </div>
+          <div class="flex gap-2">
+            <!-- Simulated controls -->
+            <button onclick="toggleSimulatorTheme()" class="text-slate-400 hover:text-white p-1 text-sm bg-slate-800/50 rounded" title="Toggle Mock Dark Mode">
+              <span class="iconify" data-icon="solar:mask-haze-bold-duotone"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulator Core Panel -->
+        <div id="simulator-content" class="bg-slate-950 p-6 lg:p-8 space-y-8 transition-colors duration-300 text-left">
+          
+          <!-- Dashboard Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-900 pb-6">
+            <div>
+              <h3 class="text-lg font-bold text-white">Merchant Dashboard</h3>
+              <p class="text-xs text-slate-500 mt-1 font-mono">Tenant ID: <span class="text-slate-400">demo_merchant_dz</span></p>
+            </div>
+            
+            <!-- Real-time simulation trigger -->
+            <div class="flex flex-wrap items-center gap-3">
+              <button 
+                onclick="simulateOrder()" 
+                class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-indigo-600/10"
+              >
+                <span class="iconify text-sm animate-bounce" data-icon="solar:chat-round-money-bold-duotone"></span>
+                Simulate Live Customer Order
+              </button>
+            </div>
+          </div>
+
+          <!-- Stat Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+            <!-- Stat 1 -->
+            <div class="bg-slate-900/50 border border-slate-800/60 rounded-2xl p-5 relative overflow-hidden group">
+              <div class="absolute inset-0 bg-indigo-500/5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+              <div class="flex justify-between items-start mb-3 relative z-10">
+                <span class="text-xs font-semibold text-slate-400">Total Revenue (Monthly)</span>
+                <span class="iconify text-slate-500 text-lg" data-icon="solar:banknote-bold-duotone"></span>
+              </div>
+              <div class="text-2xl font-bold text-white relative z-10" id="stat-revenue">1,250,000</div>
+              <div class="text-xs font-medium text-emerald-400 mt-1.5 flex items-center gap-1 relative z-10">
+                <span>DZD</span>
+                <span class="font-bold">↑ 12.8%</span>
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="bg-slate-900/50 border border-slate-800/60 rounded-2xl p-5 relative overflow-hidden group">
+              <div class="absolute inset-0 bg-indigo-500/5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+              <div class="flex justify-between items-start mb-3 relative z-10">
+                <span class="text-xs font-semibold text-slate-400">Total Orders</span>
+                <span class="iconify text-slate-500 text-lg" data-icon="solar:bag-bold-duotone"></span>
+              </div>
+              <div class="text-2xl font-bold text-white relative z-10" id="stat-orders">420</div>
+              <div class="text-xs font-medium text-indigo-400 mt-1.5 flex items-center gap-1 relative z-10">
+                <span class="font-bold">+8 today</span>
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="bg-slate-900/50 border border-slate-800/60 rounded-2xl p-5 relative overflow-hidden group">
+              <div class="absolute inset-0 bg-indigo-500/5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+              <div class="flex justify-between items-start mb-3 relative z-10">
+                <span class="text-xs font-semibold text-slate-400">Delivery Success Rate</span>
+                <span class="iconify text-slate-500 text-lg" data-icon="solar:delivery-bold-duotone"></span>
+              </div>
+              <div class="text-2xl font-bold text-white relative z-10">94.8%</div>
+              <div class="text-xs font-medium text-emerald-400 mt-1.5 flex items-center gap-1 relative z-10">
+                <span class="font-bold">National Avg: 78%</span>
+              </div>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="bg-slate-900/50 border border-slate-800/60 rounded-2xl p-5 relative overflow-hidden group">
+              <div class="absolute inset-0 bg-indigo-500/5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+              <div class="flex justify-between items-start mb-3 relative z-10">
+                <span class="text-xs font-semibold text-slate-400">Monthly Visitors</span>
+                <span class="iconify text-slate-500 text-lg" data-icon="solar:eye-bold-duotone"></span>
+              </div>
+              <div class="text-2xl font-bold text-white relative z-10">34,850</div>
+              <div class="text-xs font-medium text-slate-500 mt-1.5 flex items-center gap-1 relative z-10">
+                <span>94 concurrent active</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Main Layout Split -->
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left: Orders Stream (7 cols) -->
+            <div class="lg:col-span-7 bg-slate-900/30 border border-slate-900 rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-900 pb-3">
+                <span class="text-xs font-bold text-white uppercase tracking-wider">Live Merchant Order Feed</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-950 text-[10px] font-mono text-indigo-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping"></span>
+                  Listening
+                </span>
+              </div>
+
+              <!-- Stream Rows -->
+              <div id="orders-stream" class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                
+                <!-- Order 1 -->
+                <div class="bg-slate-900/80 border border-slate-800/60 rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-300">
+                  <div class="flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-950 flex items-center justify-center text-xs font-bold text-indigo-400">AB</div>
+                    <div>
+                      <h4 class="text-xs font-bold text-white">Amine B.</h4>
+                      <p class="text-[10px] text-slate-500 mt-0.5">Wilaya: <span class="text-slate-400 font-semibold">16 - Algiers</span></p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs font-mono font-bold text-white">4,800 DZD</div>
+                    <span class="inline-block text-[9px] font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-900/30 px-2 py-0.5 rounded-md mt-1">Paid (Edahabia)</span>
+                  </div>
+                </div>
+
+                <!-- Order 2 -->
+                <div class="bg-slate-900/80 border border-slate-800/60 rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-300">
+                  <div class="flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-950 flex items-center justify-center text-xs font-bold text-indigo-400">MK</div>
+                    <div>
+                      <h4 class="text-xs font-bold text-white">Mohamed K.</h4>
+                      <p class="text-[10px] text-slate-500 mt-0.5">Wilaya: <span class="text-slate-400 font-semibold">31 - Oran</span></p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs font-mono font-bold text-white">6,500 DZD</div>
+                    <span class="inline-block text-[9px] font-bold text-amber-400 bg-amber-950/50 border border-amber-900/30 px-2 py-0.5 rounded-md mt-1">COD Pending</span>
+                  </div>
+                </div>
+
+                <!-- Order 3 -->
+                <div class="bg-slate-900/80 border border-slate-800/60 rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-300">
+                  <div class="flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-950 flex items-center justify-center text-xs font-bold text-indigo-400">RH</div>
+                    <div>
+                      <h4 class="text-xs font-bold text-white">Rania H.</h4>
+                      <p class="text-[10px] text-slate-500 mt-0.5">Wilaya: <span class="text-slate-400 font-semibold">25 - Constantine</span></p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs font-mono font-bold text-white">12,400 DZD</div>
+                    <span class="inline-block text-[9px] font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-900/30 px-2 py-0.5 rounded-md mt-1">Paid (CIB)</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right: Interactive Wilayas Matrix (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+              
+              <!-- Custom Widgets Toggles -->
+              <div class="bg-slate-900/50 border border-slate-800/60 rounded-2xl p-5 space-y-4">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block text-left">Integrations Settings</span>
+                
+                <!-- Toggle 1 -->
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" id="logistics-led"></span>
+                    <span class="text-xs font-bold text-white">Yalidine API Auto-Sync</span>
+                  </div>
+                  <button onclick="toggleLogisticsSync()" class="w-10 h-6 bg-indigo-600 rounded-full p-1 transition-colors duration-300" id="sync-toggle-btn">
+                    <div class="w-4 h-4 bg-white rounded-full translate-x-4 transition-transform duration-300" id="sync-toggle-ball"></div>
+                  </button>
+                </div>
+
+                <!-- Toggle 2 -->
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-600" id="domain-led"></span>
+                    <span class="text-xs font-bold text-white">Custom Domain Linked (.dz)</span>
+                  </div>
+                  <button onclick="toggleCustomDomainLink()" class="w-10 h-6 bg-slate-800 rounded-full p-1 transition-colors duration-300" id="domain-toggle-btn">
+                    <div class="w-4 h-4 bg-white rounded-full transition-transform duration-300" id="domain-toggle-ball"></div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Wilayas Calculator -->
+              <div class="bg-slate-900/50 border border-slate-800/60 rounded-2xl p-5 space-y-4">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block text-left">69 Wilayas Price Matrix</span>
+                
+                <div class="space-y-3 text-left">
+                  <label class="block text-[11px] font-bold text-slate-500 uppercase">Select Target Wilaya</label>
+                  <select 
+                    id="wilaya-selector" 
+                    onchange="calculateShippingRate()" 
+                    class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs font-semibold text-white focus:outline-none focus:border-indigo-500 transition-colors"
+                  >
+                    <option value="16" data-name="Algiers" data-desk="250" data-home="450" data-days="24 Hrs">16 - Algiers (الجزائر)</option>
+                    <option value="31" data-name="Oran" data-desk="400" data-home="650" data-days="48 Hrs">31 - Oran (وهران)</option>
+                    <option value="25" data-name="Constantine" data-desk="400" data-home="650" data-days="48 Hrs">25 - Constantine (قسنطينة)</option>
+                    <option value="19" data-name="Sétif" data-desk="350" data-home="600" data-days="48 Hrs">19 - Sétif (سطيف)</option>
+                    <option value="30" data-name="Ouargla" data-desk="500" data-home="800" data-days="3 Days">30 - Ouargla (ورقلة)</option>
+                    <option value="47" data-name="Ghardaïa" data-desk="550" data-home="850" data-days="3 Days">47 - Ghardaïa (غرداية)</option>
+                    <option value="58" data-name="M'Ghair" data-desk="600" data-home="900" data-days="4 Days">58 - M'Ghair (المغير)</option>
+                    <option value="69" data-name="Djanet" data-desk="600" data-home="900" data-days="4-5 Days">69 - Djanet (جانت)</option>
+                  </select>
+                </div>
+
+                <!-- Rate Details -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                  <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800/40 text-center">
+                    <span class="text-[9px] font-bold text-slate-500 uppercase block">Office Pickup</span>
+                    <span class="text-sm font-mono font-bold text-white mt-1 block" id="shipping-desk-price">250 DZD</span>
+                  </div>
+                  <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800/40 text-center">
+                    <span class="text-[9px] font-bold text-slate-500 uppercase block">Home Delivery</span>
+                    <span class="text-sm font-mono font-bold text-white mt-1 block" id="shipping-home-price">450 DZD</span>
+                  </div>
+                </div>
+
+                <!-- SLA Time info -->
+                <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono pt-1">
+                  <span>Transit Time: <strong class="text-slate-300" id="shipping-days">24 Hrs</strong></span>
+                  <span class="flex items-center gap-1">
+                    <span class="iconify text-emerald-500 text-xs" data-icon="solar:shield-check-bold"></span>
+                    API Active
+                  </span>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section class="py-24 relative overflow-hidden text-center">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto mb-20">
+        <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+          Automated Lifecycle
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          How Mastaar Provisions isolated instances
+        </h2>
+        <p class="text-slate-400 mt-4 text-base">
+          From registry to execution, our pipeline orchestrates cloud resources securely to keep your storefront running in production.
+        </p>
+      </div>
+
+      <!-- Steps Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        
+        <!-- Step 1 -->
+        <div class="bg-slate-900/20 border border-slate-800 rounded-2xl p-8 relative flex flex-col justify-between h-full hover:border-indigo-500/20 transition-all duration-300 text-left">
+          <div>
+            <div class="text-4xl font-extrabold text-slate-700/50 font-mono mb-6">01</div>
+            <h3 class="text-lg font-bold text-white mb-2">Brand Creation</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Enter your store name and manager details. Our router validates the subdomain availability and schedules the tenant provisioning task.
+            </p>
+          </div>
+          <div class="mt-8 border-t border-slate-800/80 pt-4 text-xs font-mono text-indigo-400">
+            Route: central.register
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-slate-900/20 border border-slate-800 rounded-2xl p-8 relative flex flex-col justify-between h-full hover:border-indigo-500/20 transition-all duration-300 text-left">
+          <div>
+            <div class="text-4xl font-extrabold text-slate-700/50 font-mono mb-6">02</div>
+            <h3 class="text-lg font-bold text-white mb-2">Tenant Provisioning</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Stancl Tenancy creates a distinct database schema on AWS RDS, executes table migrations, and seeds essential local data (69 Wilayas list).
+            </p>
+          </div>
+          <div class="mt-8 border-t border-slate-800/80 pt-4 text-xs font-mono text-indigo-400">
+            Task: runMigrations & Seed
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-slate-900/20 border border-slate-800 rounded-2xl p-8 relative flex flex-col justify-between h-full hover:border-indigo-500/20 transition-all duration-300 text-left">
+          <div>
+            <div class="text-4xl font-extrabold text-slate-700/50 font-mono mb-6">03</div>
+            <h3 class="text-lg font-bold text-white mb-2">Sell & Scale</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Connect your Yalidine API and Chargily checkout. Upload products using AWS S3 edge storage and accept local orders securely.
+            </p>
+          </div>
+          <div class="mt-8 border-t border-slate-800/80 pt-4 text-xs font-mono text-indigo-400">
+            Webhooks: Yalidine / Chargily
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COD SAAS MARKETING & TRIAL ==================== -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Text details -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+          <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest">
+            SaaS Built for Algerian COD Commerce
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            The Ultimate Cash on Delivery (COD) Platform with a 14-Day Free Trial
+          </h2>
+          <p class="text-slate-400 text-base leading-relaxed">
+            Mastaar is not just an ordinary store builder. It is a highly optimized SaaS engine tailored for the Algerian market where **Cash on Delivery (COD)** is the primary payment model. We empower you to launch a premium e-commerce business with zero initial friction.
+          </p>
+          
+          <div class="grid sm:grid-cols-2 gap-6 pt-4">
+            <!-- Feature Box 1 -->
+            <div class="bg-slate-900/40 border border-slate-800 p-5 rounded-2xl space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                <span class="iconify text-xl" data-icon="solar:card-recive-bold-duotone"></span>
+              </div>
+              <h4 class="text-sm font-bold text-white">COD Optimization</h4>
+              <p class="text-xs text-slate-400">
+                Single-page fast checkout, automatic address & wilaya correction, and one-click shipping label generation with Yalidine & Ecotrack.
+              </p>
+            </div>
+            
+            <!-- Feature Box 2 -->
+            <div class="bg-slate-900/40 border border-slate-800 p-5 rounded-2xl space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+                <span class="iconify text-xl" data-icon="solar:calendar-date-bold-duotone"></span>
+              </div>
+              <h4 class="text-sm font-bold text-white">14-Day Free Trial</h4>
+              <p class="text-xs text-slate-400">
+                Unlock all enterprise features, customize your store, upload unlimited products, and start selling for 14 days completely free.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual / Graphic Card representation -->
+        <div class="lg:col-span-5 relative">
+          <div class="glass-panel rounded-3xl p-8 border border-slate-800/80 relative overflow-hidden shadow-2xl text-left">
+            <div class="absolute -right-24 -top-24 w-48 h-48 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+            
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+              <span class="text-xs font-mono text-slate-500">subscription_status.cfg</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-950 text-[10px] font-mono text-indigo-400">
+                Active Trial
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="space-y-1">
+                <span class="text-[10px] uppercase font-bold text-slate-500">Merchant Access</span>
+                <div class="text-base font-bold text-white">14 Days Free Sandbox</div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                  <span>Trial Progress</span>
+                  <span class="text-indigo-400 font-bold">Day 1 / 14</span>
+                </div>
+                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                  <div class="w-[7.14%] h-full bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full"></div>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-800/80 pt-4 space-y-3">
+                <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                  <span class="iconify text-emerald-500 shrink-0" data-icon="solar:check-circle-bold"></span>
+                  <span>Full access to 69 Wilayas shipping rates</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                  <span class="iconify text-emerald-500 shrink-0" data-icon="solar:check-circle-bold"></span>
+                  <span>Instant store deployment & theme selector</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-xs text-slate-300">
+                  <span class="iconify text-emerald-500 shrink-0" data-icon="solar:check-circle-bold"></span>
+                  <span>Yalidine, Ecotrack, and ZR Express sync</span>
+                </div>
+              </div>
+
+              <div class="pt-2 text-[10px] text-slate-500 leading-relaxed font-sans">
+                * No credit card required to start. After 14 days, choose any subscription tier to renew your store access and continue your operations seamlessly.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING MATRIX ==================== -->
+  <section id="pricing" class="py-24 bg-slate-950/40 border-y border-slate-900 relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center mb-20">
+        <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+          Flexible Pricing Systems
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          14-Day Free Trial on All Plans
+        </h2>
+        <p class="text-slate-400 mt-4 text-base">
+          Start your store today with complete access to all features. No credit card required. Renew your subscription easily when you are ready to scale.
+        </p>
+      </div>
+
+      <!-- Pricing Cards Wrapper (with Glassmorphic Lock Overlay) -->
+      <div class="relative max-w-5xl mx-auto">
+        
+        <!-- Locked Overlay -->
+        <div class="absolute inset-x-[-12px] inset-y-[-12px] rounded-3xl glass-panel bg-slate-950/85 border border-indigo-500/20 z-20 flex flex-col items-center justify-center p-6 text-center shadow-2xl">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center mb-6 shadow-lg">
+            <span class="iconify text-3xl animate-pulse" data-icon="solar:lock-keyhole-minimalistic-bold-duotone"></span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Public Registrations Temporarily Locked</h3>
+          <p class="text-slate-400 text-sm sm:text-base max-w-md mb-8 leading-relaxed">
+            Currently onboarding our exclusive first wave of 10 Beta Merchants. Public sandbox accounts will be enabled soon.
+          </p>
+          <a 
+            href="#hero" 
+            onclick="focusHeroInput(event)" 
+            class="bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/25 active:scale-95"
+          >
+            Request Beta Invite
+          </a>
+        </div>
+
+        <!-- Static Pricing Cards Grid (Blurred behind overlay) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 select-none filter blur-sm">
+          
+          <!-- Plan 1 -->
+          <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between text-left">
+            <div>
+              <h4 class="text-sm font-bold text-slate-400 tracking-wider uppercase mb-1">Starter</h4>
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-3xl font-extrabold text-white">900</span>
+                <span class="text-xs text-slate-400 font-bold">DZD / month</span>
+              </div>
+              <ul class="space-y-4 text-xs font-semibold text-slate-300">
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Up to 100 orders / month
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Up to 100 products
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  1 staff account
+                </li>
+                <li class="flex items-center gap-2 text-slate-600">
+                  <span class="iconify text-slate-600" data-icon="solar:close-circle-bold"></span>
+                  Custom domain support
+                </li>
+              </ul>
+            </div>
+            <button disabled class="w-full bg-slate-800 text-slate-500 font-bold py-3 rounded-xl mt-8 text-xs cursor-not-allowed">
+              Select Starter
+            </button>
+          </div>
+
+          <!-- Plan 2 (Popular) -->
+          <div class="bg-slate-900 border-2 border-indigo-500 rounded-2xl p-8 flex flex-col justify-between text-left relative shadow-xl shadow-indigo-500/5">
+            <span class="absolute top-0 right-8 -translate-y-1/2 bg-indigo-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              Most Popular
+            </span>
+            <div>
+              <h4 class="text-sm font-bold text-slate-400 tracking-wider uppercase mb-1">Scale</h4>
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-3xl font-extrabold text-white">2,500</span>
+                <span class="text-xs text-slate-400 font-bold">DZD / month</span>
+              </div>
+              <ul class="space-y-4 text-xs font-semibold text-slate-300">
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Up to 1,000 orders / month
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Up to 1,000 products
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  5 staff accounts
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Custom domains mapping
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Remove Mastaar branding
+                </li>
+              </ul>
+            </div>
+            <button disabled class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl mt-8 text-xs cursor-not-allowed">
+              Select Scale
+            </button>
+          </div>
+
+          <!-- Plan 3 -->
+          <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between text-left">
+            <div>
+              <h4 class="text-sm font-bold text-slate-400 tracking-wider uppercase mb-1">Enterprise</h4>
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-3xl font-extrabold text-white">4,000</span>
+                <span class="text-xs text-slate-400 font-bold">DZD / month</span>
+              </div>
+              <ul class="space-y-4 text-xs font-semibold text-slate-300">
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Unlimited orders
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Unlimited products
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Unlimited staff
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="iconify text-emerald-500" data-icon="solar:check-circle-bold"></span>
+                  Priority support
+                </li>
+              </ul>
+            </div>
+            <button disabled class="w-full bg-slate-800 text-slate-500 font-bold py-3 rounded-xl mt-8 text-xs cursor-not-allowed">
+              Contact Enterprise
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FAQ Accordion Section ==================== -->
+  <section id="faq" class="py-24 max-w-4xl mx-auto px-6 text-left">
+    
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <span class="inline-block text-xs font-mono font-bold text-indigo-400 bg-indigo-950/45 border border-indigo-500/30 px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">
+        Platform details
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+        Frequently Answered Questions
+      </h2>
+    </div>
+
+    <!-- Accordion Panels -->
+    <div class="space-y-4">
+      
+      <!-- Panel 1 -->
+      <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl overflow-hidden transition-all duration-300">
+        <button 
+          onclick="toggleFAQ(1)" 
+          class="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-sm sm:text-base text-white hover:text-indigo-400 transition-colors"
+        >
+          <span>How does Mastaar isolate tenant merchant databases?</span>
+          <span class="iconify text-xl transition-transform duration-300" id="faq-icon-1" data-icon="solar:alt-arrow-down-bold"></span>
+        </button>
+        <div id="faq-content-1" class="hidden border-t border-slate-800/40 px-6 py-5 text-sm text-slate-400 leading-relaxed">
+          Mastaar leverages Stancl Tenancy to orchestrate database-per-tenant isolation. Each merchant store runs on an independent SQL schema hosted on AWS RDS. This guarantees zero data leakage, high query performance, and seamless schema migration pipelines.
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl overflow-hidden transition-all duration-300">
+        <button 
+          onclick="toggleFAQ(2)" 
+          class="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-sm sm:text-base text-white hover:text-indigo-400 transition-colors"
+        >
+          <span>Can I link my own custom Algerian domain (.dz)?</span>
+          <span class="iconify text-xl transition-transform duration-300" id="faq-icon-2" data-icon="solar:alt-arrow-down-bold"></span>
+        </button>
+        <div id="faq-content-2" class="hidden border-t border-slate-800/40 px-6 py-5 text-sm text-slate-400 leading-relaxed">
+          Yes. Mastaar supports native custom domain mapping. Our central router matches request host headers to domain mapping models and switches database connections instantly. Let's Encrypt SSL certificates are automatically provisioned and renewed via our gateway.
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl overflow-hidden transition-all duration-300">
+        <button 
+          onclick="toggleFAQ(3)" 
+          class="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-sm sm:text-base text-white hover:text-indigo-400 transition-colors"
+        >
+          <span>How is the 69 Wilayas shipping matrix calculated and synced?</span>
+          <span class="iconify text-xl transition-transform duration-300" id="faq-icon-3" data-icon="solar:alt-arrow-down-bold"></span>
+        </button>
+        <div id="faq-content-3" class="hidden border-t border-slate-800/40 px-6 py-5 text-sm text-slate-400 leading-relaxed">
+          Algeria's latest administrative layout (including 2025 official numbering and Saharan wilayas) is fully mapped to calculate desk and home shipping fees automatically. We offer dynamic API webhooks to sync orders automatically with Yalidine, Ecotrack, ZR Express, Maystro, and Guepex, updating tracking states on the fly.
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl overflow-hidden transition-all duration-300">
+        <button 
+          onclick="toggleFAQ(4)" 
+          class="w-full px-6 py-5 flex items-center justify-between text-left font-bold text-sm sm:text-base text-white hover:text-indigo-400 transition-colors"
+        >
+          <span>Where are the merchant media assets stored?</span>
+          <span class="iconify text-xl transition-transform duration-300" id="faq-icon-4" data-icon="solar:alt-arrow-down-bold"></span>
+        </button>
+        <div id="faq-content-4" class="hidden border-t border-slate-800/40 px-6 py-5 text-sm text-slate-400 leading-relaxed">
+          All media assets (high-resolution product images, digital downloads, invoices) are uploaded to secure AWS S3 buckets and delivered globally via Amazon CloudFront CDN, ensuring page load times under 250ms for local shoppers.
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 border-t border-slate-900 py-16 text-xs text-slate-500 font-mono">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Tech Badge -->
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="bg-slate-900 px-3 py-1 rounded border border-slate-800">PHP 8.4</span>
+        <span class="bg-slate-900 px-3 py-1 rounded border border-slate-800">Laravel 13.0</span>
+        <span class="bg-slate-900 px-3 py-1 rounded border border-slate-800">AWS Cloud Stack</span>
+        <span class="bg-slate-900 px-3 py-1 rounded border border-slate-800">69 Wilayas Matrix</span>
+      </div>
+
+      <!-- Copyright Statement -->
+      <div class="text-center md:text-right">
+        <p class="text-slate-400 mb-1">© 2026 Mastaar. All rights reserved.</p>
+        <p>Engineered for the future of North African digital commerce.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 2. Header Blur on Scroll
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 40) {
+        header.classList.add('backdrop-blur-xl', 'bg-slate-950/70', 'border-slate-800/80');
+        header.classList.remove('border-transparent');
+      } else {
+        header.classList.remove('backdrop-blur-xl', 'bg-slate-950/70', 'border-slate-800/80');
+        header.classList.add('border-transparent');
+      }
+    });
+
+    // 3. FAQ Accordion Mechanism
+    function toggleFAQ(index) {
+      const content = document.getElementById(`faq-content-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    // 4. Focus Hero input on CTA click
+    function focusHeroInput(e) {
+      e.preventDefault();
+      const input = document.getElementById('hero_store_name');
+      input.focus();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // 5. Submit Store Name from Hero with Premium Notification
+    function showToast(message, isSuccess = true) {
+      let container = document.getElementById('toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full px-4';
+        document.body.appendChild(container);
+      }
+
+      const toast = document.createElement('div');
+      toast.className = 'glass-panel p-4 rounded-2xl border border-indigo-500/30 shadow-2xl flex items-center gap-3 transition-all duration-500 transform translate-y-4 opacity-0 text-left';
+      
+      const icon = isSuccess ? 'solar:check-circle-bold-duotone' : 'solar:danger-bold-duotone';
+      const iconColor = isSuccess ? 'text-emerald-400' : 'text-rose-400';
+      
+      toast.innerHTML = `
+        <span class="iconify ${iconColor} text-2xl shrink-0" data-icon="${icon}"></span>
+        <div class="text-xs font-semibold text-slate-200 leading-normal">${message}</div>
+      `;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 50);
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => {
+          toast.remove();
+        }, 500);
+      }, 4000);
+    }
+
+    const heroForm = document.getElementById('hero-signup-form');
+    if (heroForm) {
+      heroForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const storeName = document.getElementById('hero_store_name').value;
+        showToast(`Congratulations! Your trial store <strong>${storeName}.mastaar.com</strong> has been created and your 14-day free trial is active automatically. Start configuring your 69 Wilayas rates and upload products instantly!`, true);
+        document.getElementById('hero_store_name').value = '';
+      });
+    }
+
+    // 6. Simulator Theme Toggle
+    function toggleSimulatorTheme() {
+      const content = document.getElementById('simulator-content');
+      content.classList.toggle('bg-slate-950');
+      content.classList.toggle('bg-slate-900');
+    }
+
+    // 7. Simulator Integrations Toggles
+    let isSyncingLogistics = true;
+    function toggleLogisticsSync() {
+      const btn = document.getElementById('sync-toggle-btn');
+      const ball = document.getElementById('sync-toggle-ball');
+      const led = document.getElementById('logistics-led');
+      isSyncingLogistics = !isSyncingLogistics;
+
+      if (isSyncingLogistics) {
+        btn.classList.add('bg-indigo-600');
+        btn.classList.remove('bg-slate-800');
+        ball.classList.add('translate-x-4');
+        led.classList.add('bg-emerald-500', 'animate-pulse');
+        led.classList.remove('bg-slate-600');
+      } else {
+        btn.classList.remove('bg-indigo-600');
+        btn.classList.add('bg-slate-800');
+        ball.classList.remove('translate-x-4');
+        led.classList.remove('bg-emerald-500', 'animate-pulse');
+        led.classList.add('bg-slate-600');
+      }
+    }
+
+    let isDomainLinked = false;
+    function toggleCustomDomainLink() {
+      const btn = document.getElementById('domain-toggle-btn');
+      const ball = document.getElementById('domain-toggle-ball');
+      const led = document.getElementById('domain-led');
+      const urlText = document.getElementById('simulator-url');
+      isDomainLinked = !isDomainLinked;
+
+      if (isDomainLinked) {
+        btn.classList.add('bg-indigo-600');
+        btn.classList.remove('bg-slate-800');
+        ball.classList.add('translate-x-4');
+        led.classList.add('bg-emerald-500', 'animate-pulse');
+        led.classList.remove('bg-slate-600');
+        urlText.textContent = 'mybrand.dz';
+      } else {
+        btn.classList.remove('bg-indigo-600');
+        btn.classList.add('bg-slate-800');
+        ball.classList.remove('translate-x-4');
+        led.classList.remove('bg-emerald-500', 'animate-pulse');
+        led.classList.add('bg-slate-600');
+        urlText.textContent = 'merchant.mastaar.com';
+      }
+    }
+
+    // 8. Interactive Wilayas calculator
+    function calculateShippingRate() {
+      const selector = document.getElementById('wilaya-selector');
+      const selectedOption = selector.options[selector.selectedIndex];
+      
+      const name = selectedOption.getAttribute('data-name');
+      const desk = selectedOption.getAttribute('data-desk');
+      const home = selectedOption.getAttribute('data-home');
+      const days = selectedOption.getAttribute('data-days');
+
+      document.getElementById('shipping-desk-price').textContent = `${desk} DZD`;
+      document.getElementById('shipping-home-price').textContent = `${home} DZD`;
+      document.getElementById('shipping-days').textContent = days;
+    }
+
+    // 9. Live Order Simulation & Ticker update
+    let revenueCount = 1250000;
+    let ordersCount = 420;
+
+    const names = ["Kamel S.", "Sofiane F.", "Yasmine R.", "Zinedine Y.", "Meriem T.", "Fateh O.", "Nour el houda B."];
+    const cities = [
+      { id: "16", name: "Algiers", desk: 250, home: 450 },
+      { id: "31", name: "Oran", desk: 400, home: 650 },
+      { id: "25", name: "Constantine", desk: 400, home: 650 },
+      { id: "19", name: "Sétif", desk: 350, home: 600 },
+      { id: "30", name: "Ouargla", desk: 500, home: 800 },
+      { id: "47", name: "Ghardaïa", desk: 550, home: 850 },
+      { id: "69", name: "Djanet", desk: 600, home: 900 }
+    ];
+    const paymentMethods = ["Paid (Edahabia)", "Paid (CIB)", "COD Pending"];
+    const products = [
+      { name: "Wireless Earbuds", price: 3900 },
+      { name: "Leather Shoes", price: 6800 },
+      { name: "Pro Hair Clipper", price: 4200 },
+      { name: "Smart Watch V2", price: 9500 },
+      { name: "Backpack Waterproof", price: 3400 }
+    ];
+
+    function simulateOrder() {
+      // Pick random parameters
+      const buyerName = names[Math.floor(Math.random() * names.length)];
+      const city = cities[Math.floor(Math.random() * cities.length)];
+      const product = products[Math.floor(Math.random() * products.length)];
+      const payment = paymentMethods[Math.floor(Math.random() * paymentMethods.length)];
+      
+      // Calculate total
+      const shippingCost = payment === "COD Pending" ? city.home : 0;
+      const orderTotal = product.price + shippingCost;
+
+      // Update Tickers
+      revenueCount += orderTotal;
+      ordersCount += 1;
+      
+      document.getElementById('stat-revenue').textContent = revenueCount.toLocaleString('en-US');
+      document.getElementById('stat-orders').textContent = ordersCount.toLocaleString('en-US');
+
+      // Add to feed
+      const feed = document.getElementById('orders-stream');
+      const item = document.createElement('div');
+      item.className = "bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-500 translate-y-2 opacity-0 glow-order";
+      
+      // Initials
+      const initials = buyerName.split(" ").map(n => n[0]).join("");
+
+      // Status styling
+      const statusBadge = payment.includes("Paid") 
+        ? `<span class="inline-block text-[9px] font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-900/30 px-2 py-0.5 rounded-md mt-1">${payment}</span>`
+        : `<span class="inline-block text-[9px] font-bold text-amber-400 bg-amber-950/50 border border-amber-900/30 px-2 py-0.5 rounded-md mt-1">${payment}</span>`;
+
+      item.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center text-xs font-bold">${initials}</div>
+          <div>
+            <h4 class="text-xs font-bold text-white">${buyerName} <span class="text-[9px] text-slate-500 font-normal">(${product.name})</span></h4>
+            <p class="text-[10px] text-slate-500 mt-0.5">Wilaya: <span class="text-slate-400 font-semibold">${city.id} - ${city.name}</span></p>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="text-xs font-mono font-bold text-indigo-300">${orderTotal.toLocaleString()} DZD</div>
+          ${statusBadge}
+        </div>
+      `;
+
+      // Insert at top of feed
+      feed.insertBefore(item, feed.firstChild);
+
+      // Trigger animations
+      setTimeout(() => {
+        item.classList.remove('translate-y-2', 'opacity-0');
+      }, 50);
+
+      // Scroll feed to top
+      feed.scrollTop = 0;
+    }
+
+    // Auto order simulation loop (runs occasionally)
+    let autoSimTimer = setInterval(() => {
+      // 30% chance every 10 seconds to generate a simulated sale
+      if (Math.random() < 0.35) {
+        simulateOrder();
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
